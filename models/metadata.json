@@ -1,0 +1,51 @@
+{
+  "model_name": "Gradient Boosting",
+  "feature_cols": [
+    "yr",
+    "mnth",
+    "hr",
+    "holiday",
+    "weekday",
+    "workingday",
+    "temp",
+    "atemp",
+    "hum",
+    "windspeed",
+    "season_num",
+    "weathersit_num",
+    "is_weekend",
+    "is_peak_hour",
+    "is_night",
+    "hr_sin",
+    "hr_cos",
+    "mnth_sin",
+    "mnth_cos",
+    "temp_hum_interaction",
+    "feels_like_diff",
+    "bad_weather",
+    "season_spring",
+    "season_summer",
+    "season_winter",
+    "weathersit_Heavy Rain",
+    "weathersit_Light Snow",
+    "weathersit_Mist"
+  ],
+  "num_scale_cols": [
+    "temp",
+    "atemp",
+    "hum",
+    "windspeed",
+    "hr_sin",
+    "hr_cos",
+    "mnth_sin",
+    "mnth_cos",
+    "temp_hum_interaction",
+    "feels_like_diff"
+  ],
+  "target": "cnt",
+  "metrics": {
+    "MAE": 88.21786262627859,
+    "RMSE": 122.17103425454833,
+    "R2": 0.6457750111479719
+  }
+}
