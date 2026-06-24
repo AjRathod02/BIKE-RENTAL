@@ -1,6 +1,6 @@
 {
-  "model_name": "Gradient Boosting",
-  "feature_cols": [
+  "model_name": "Random Forest",
+  "features": [
     "yr",
     "mnth",
     "hr",
@@ -11,26 +11,24 @@
     "atemp",
     "hum",
     "windspeed",
-    "season_num",
-    "weathersit_num",
     "is_weekend",
     "is_peak_hour",
     "is_night",
+    "bad_weather",
     "hr_sin",
     "hr_cos",
     "mnth_sin",
     "mnth_cos",
-    "temp_hum_interaction",
-    "feels_like_diff",
-    "bad_weather",
+    "season_fall",
     "season_spring",
     "season_summer",
     "season_winter",
+    "weathersit_Clear",
     "weathersit_Heavy Rain",
     "weathersit_Light Snow",
     "weathersit_Mist"
   ],
-  "num_scale_cols": [
+  "scale_cols": [
     "temp",
     "atemp",
     "hum",
@@ -38,14 +36,94 @@
     "hr_sin",
     "hr_cos",
     "mnth_sin",
-    "mnth_cos",
-    "temp_hum_interaction",
-    "feels_like_diff"
+    "mnth_cos"
   ],
   "target": "cnt",
   "metrics": {
-    "MAE": 88.21786262627859,
-    "RMSE": 122.17103425454833,
-    "R2": 0.6457750111479719
+    "MAE": 88.67514788064508,
+    "RMSE": 124.95461926152991,
+    "R2": 0.6421772017923956
+  },
+  "all_models": {
+    "Linear Regression": {
+      "MAE": 110.24589394706332,
+      "MSE": 26556.840938379915,
+      "RMSE": 162.9626979967499,
+      "R2": 0.3913890120471346,
+      "CV_RMSE": 80.95007216211191
+    },
+    "Ridge Regression": {
+      "MAE": 110.34020638681304,
+      "MSE": 26617.44786827672,
+      "RMSE": 163.14854540656106,
+      "R2": 0.3900000650874089,
+      "CV_RMSE": 80.92209438399277
+    },
+    "KNN Regressor": {
+      "MAE": 90.50896299305847,
+      "MSE": 17070.011850077582,
+      "RMSE": 130.65225543433064,
+      "R2": 0.6088014835594142,
+      "CV_RMSE": 53.48372459287999
+    },
+    "Decision Tree": {
+      "MAE": 91.26113798834598,
+      "MSE": 16666.41055680501,
+      "RMSE": 129.09845296054098,
+      "R2": 0.6180509339141318,
+      "CV_RMSE": 57.441838385459896
+    },
+    "Random Forest": {
+      "MAE": 88.67514788064508,
+      "MSE": 15613.656874793902,
+      "RMSE": 124.95461926152991,
+      "R2": 0.6421772017923956,
+      "CV_RMSE": 41.569639965568165
+    },
+    "Gradient Boosting": {
+      "MAE": 90.30649002195511,
+      "MSE": 15694.516368451044,
+      "RMSE": 125.27775687827047,
+      "R2": 0.6403241208316657,
+      "CV_RMSE": 37.7263310606188
+    }
+  },
+  "baseline_models": {
+    "Linear Regression": {
+      "MAE": 110.24589394706332,
+      "MSE": 26556.840938379915,
+      "RMSE": 162.9626979967499,
+      "R2": 0.3913890120471346
+    },
+    "Ridge Regression": {
+      "MAE": 110.28585919187523,
+      "MSE": 26574.113701915256,
+      "RMSE": 163.01568544749077,
+      "R2": 0.39099316701028286
+    },
+    "KNN Regressor": {
+      "MAE": 90.57282198053807,
+      "MSE": 17149.60627361191,
+      "RMSE": 130.95650527412494,
+      "R2": 0.606977394585309
+    },
+    "Decision Tree": {
+      "MAE": 91.59919862621638,
+      "MSE": 17004.887120778476,
+      "RMSE": 130.40278800999033,
+      "R2": 0.61029396626588
+    },
+    "Random Forest": {
+      "MAE": 88.61005664949437,
+      "MSE": 15612.611039572077,
+      "RMSE": 124.95043433126624,
+      "R2": 0.642201169507873
+    },
+    "Gradient Boosting": {
+      "MAE": 94.02553397253652,
+      "MSE": 18213.307752990982,
+      "RMSE": 134.95668843370078,
+      "R2": 0.5826002327928373
+    }
   }
 }

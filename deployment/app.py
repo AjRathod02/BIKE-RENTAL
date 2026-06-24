@@ -1,44 +1,42 @@
-"""Flask API for bike rental demand prediction."""
+"""Flask API — Bike Rental Demand Prediction.
+
+NOTE: This is NOT the Streamlit app. For Streamlit use:
+  streamlit run streamlit_app.py
+or on Streamlit Cloud set main file to: streamlit_app.py
+"""
 
 from flask import Flask, jsonify, request
-
 from predict import predict_demand
 
 app = Flask(__name__)
 
-REQUIRED_FIELDS = [
-    "yr", "mnth", "hr", "holiday", "weekday", "workingday",
-    "temp", "atemp", "hum", "windspeed", "season", "weathersit",
-]
+FIELDS = ["yr", "mnth", "hr", "holiday", "weekday", "workingday",
+          "temp", "atemp", "hum", "windspeed", "season", "weathersit"]
 
 
-@app.route("/health", methods=["GET"])
+@app.route("/health")
 def health():
-    return jsonify({"status": "ok", "service": "bike-rental-predictor"})
+    return jsonify({"status": "ok"})
 
 
 @app.route("/predict", methods=["POST"])
 def predict():
     data = request.get_json(silent=True)
     if not data:
-        return jsonify({"error": "JSON body required"}), 400
+        return jsonify({"error": "Send JSON body"}), 400
 
-    missing = [f for f in REQUIRED_FIELDS if f not in data]
+    missing = [f for f in FIELDS if f not in data]
     if missing:
-        return jsonify({"error": f"Missing fields: {missing}"}), 400
+        return jsonify({"error": f"Missing: {missing}"}), 400
 
     try:
-        result = predict_demand(data)
-        return jsonify(result)
+        return jsonify(predict_demand(data))
     except FileNotFoundError:
-        return jsonify({
-            "error": "Model not found. Run the notebook deployment cell first."
-        }), 503
-    except Exception as exc:
-        return jsonify({"error": str(exc)}), 500
+        return jsonify({"error": "Run notebook Task 7 first to save model"}), 503
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
 
 
 if __name__ == "__main__":
-    print("Starting Bike Rental Predictor API on http://localhost:5000")
-    print("POST /predict with JSON body")
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    print("API running at http://localhost:5000")
+    app.run(host="0.0.0.0", port=5000)
